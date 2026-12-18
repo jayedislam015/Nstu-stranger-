@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="bn">
+<html lang="en">
 <head>
 <!-- Google tag -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WR8VGTM9"></script>
@@ -10,17 +10,17 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
-<title>Nstu Stranger - NSTU অচেনা চ্যাট</title>
-<meta name="description" content="Nstu Stranger: NSTU শিক্ষার্থীদের জন্য বেনামী চ্যাট। সাইন-আপ ছাড়াই অচেনা কারো সাথে গল্প করুন। অনানুষ্ঠানিক সাইট।">
+<title>Nstu Stranger - Anonymous Chat</title>
+<meta name="description" content="Nstu Stranger: anonymous chat with a stranger. No sign-up, no names. An unofficial community site for NSTU students.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://nstu-stranger.onrender.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nstu Stranger - NSTU অচেনা চ্যাট">
+<meta property="og:title" content="Nstu Stranger - Anonymous Chat">
 <meta property="og:description" content="Anonymous chat with a stranger. No sign-up. Unofficial NSTU community site.">
 <meta property="og:url" content="https://nstu-stranger.onrender.com/">
 <meta property="og:image" content="https://raw.githubusercontent.com/jayedislam015/Nstu-stranger-/main/nstu-home.jpg">
 <meta name="theme-color" content="#0f1226">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Nstu Stranger", "alternateName": ["NSTU Stranger", "Nstu Stranger chat"], "url": "https://nstu-stranger.onrender.com/", "inLanguage": ["bn", "en"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Nstu Stranger", "alternateName": ["NSTU Stranger", "Nstu Stranger chat"], "url": "https://nstu-stranger.onrender.com/", "inLanguage": ["en"]}</script>
 <style>
 :root{--bg:#0f1226;--card:#1a1f3d;--me:#ffb547;--text:#f3f1ff;--mute:#a6a8c7}
 *{box-sizing:border-box;margin:0}
@@ -58,6 +58,20 @@ button:disabled{opacity:.45}
 @keyframes bn{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
 #pick{display:flex;gap:2px;background:var(--card);border:1px solid #2b3158;border-radius:20px;padding:2px 6px;align-self:center}
 #pick button{padding:4px 6px;background:none;font-size:1.25rem}
+#home{justify-content:safe center;gap:8px;padding:10px 16px max(12px,env(safe-area-inset-bottom))}
+#home .hero{aspect-ratio:2.1/1;object-position:center 30%}
+#home small{font-size:.68rem;line-height:1.35}
+#home .mute{font-size:.9rem}
+.rules{background:var(--card);border-radius:12px;padding:2px 10px;text-align:left}
+.r{display:grid;grid-template-columns:72px 1fr;gap:8px;align-items:center;padding:2px 0;border-bottom:1px solid #2b3158;font-size:.7rem;line-height:1.3}
+.r:last-child{border:0}
+.r b{font-size:.56rem;letter-spacing:.03em;color:var(--me);background:rgba(255,181,71,.12);border-radius:6px;padding:2px 4px;text-align:center}
+.agree{display:flex;gap:8px;align-items:flex-start;text-align:left;font-size:.74rem;line-height:1.35}
+.agree input{width:18px;height:18px;flex:none;margin-top:1px}
+.agree a{color:var(--me)}
+#sheet{position:fixed;inset:0;background:rgba(5,7,18,.8);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sh{background:var(--card);width:100%;max-width:640px;max-height:85dvh;overflow:auto;border-radius:20px 20px 0 0;padding:20px;display:flex;flex-direction:column;gap:12px}
+.sh ul{padding-left:20px;display:flex;flex-direction:column;gap:8px}
 .tag{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 8px;font-size:.92rem;font-weight:600}
 .tag span{white-space:nowrap}.tag i{font-style:normal;color:var(--mute);opacity:.6}
 .row{display:flex;gap:8px}
@@ -68,20 +82,29 @@ input[type=text]{flex:1;min-width:0;font:inherit;padding:11px 14px;border-radius
 <header><b>Nstu <span>Stranger</span></b><small id="on"></small></header>
 <section id="home">
   <img class="hero" src="https://raw.githubusercontent.com/jayedislam015/Nstu-stranger-/main/nstu-home.jpg" alt="NSTU campus">
-  <h1>অচেনা কারো সাথে<br>একটু গল্প</h1>
-  <p class="mute">সাইন-আপ নেই। নাম জানাতে হবে না।</p>
-  <p class="tag"><span>No identity</span><i>||</i><span>No sign-up</span><i>||</i><span>No chat history</span></p>
-  <label><input type="checkbox" id="age"> আমার বয়স ১৮+, আমি ভদ্রভাবে কথা বলব</label>
-  <button class="main" id="start" disabled>চ্যাট শুরু করুন</button>
-  <small>নিজের ফোন নম্বর, ঠিকানা বা আইডি শেয়ার করবেন না। রিপোর্ট করলে শেষ কিছু মেসেজ পর্যালোচনার জন্য রাখা হয়।<br>এটি বিশ্ববিদ্যালয়ের অফিসিয়াল সাইট নয়।<br>ভিজিটর গণনার জন্য Google Analytics ব্যবহার হয়। আপনার মেসেজের লেখা এতে যায় না।</small>
-  <small>v14</small>
+  <h1>নোবিপ্রবিয়ানের<br>সাথে আড্ডা</h1>
+    <p class="tag"><span>No identity</span><i>||</i><span>No sign-up</span><i>||</i><span>No chat history</span></p>
+  <div class="rules">
+    <div class="r"><b>AGE 18</b><span>18 or older only.</span></div>
+    <div class="r"><b>RESPECT</b><span>No harassment, threats or hate.</span></div>
+    <div class="r"><b>CLEAN</b><span>No sexual content.</span></div>
+    <div class="r"><b>PRIVATE</b><span>No phone numbers, IDs or social media.</span></div>
+    <div class="r"><b>NO SPAM</b><span>No ads, scams or illegal stuff.</span></div>
+    <div class="r"><b>REAL ONLY</b><span>No bots or AI.</span></div>
+    <div class="r"><b>REPORT</b><span>Press Report on rule breakers.</span></div>
+  </div>
+  <label class="agree"><input type="checkbox" id="age"><span>I am <b>18+</b> and agree to the rules, <a href="#" data-doc="terms">Terms &amp; Conditions</a> and <a href="#" data-doc="privacy">Privacy Policy</a>.</span></label>
+  <button class="main" id="start" disabled>Start chatting</button>
+  <small>Do not share your phone number, address or ID. If you report a chat, its last messages are kept for review.<br>This is not the official site of the university.<br>We use Google Analytics to count visits. Your messages are never sent to it.</small>
+  <small>v17</small>
 </section>
+<div id="sheet" hidden><div class="sh"><h3 id="st"></h3><div id="sc"></div><button type="button" class="main" id="sx">Close</button></div></div>
 <section id="chat" hidden>
   <div id="old" class="info" hidden>⚠ Server purono, Seen/Typing/React kaj korbe na. Notun server.js upload korun.</div>
   <div class="row"><button id="next">Next</button><button id="report">Report</button></div>
   <div id="log" aria-live="polite"></div>
   <div class="row" id="rb" hidden><span id="rt"></span><button type="button" id="rc">✕</button></div>
-  <form class="row" id="f"><input type="text" id="t" maxlength="500" placeholder="মেসেজ লিখুন" autocomplete="off" enterkeyhint="send"><button class="main" id="s">Send</button></form>
+  <form class="row" id="f"><input type="text" id="t" maxlength="500" placeholder="Type a message" autocomplete="off" enterkeyhint="send"><button class="main" id="s">Send</button></form>
 </section>
 <script>
 const $ = i => document.getElementById(i);
@@ -95,7 +118,7 @@ function put(el, force) { if (dotsEl.parentNode === L) L.insertBefore(el, dotsEl
 let id, es, cid;
 try { cid = localStorage.cid ||= crypto.randomUUID(); } catch { cid = String(Math.random()).slice(2); }
 const act = (type, text, extra) => fetch('/action', { method: 'POST', body: JSON.stringify({ id, type, text, ...extra }) })
-  .then(r => { if (!r.ok) add('পাঠানো যায়নি', 'info'); }).catch(() => add('সংযোগ নেই', 'info'));
+  .then(r => { if (!r.ok) add('Could not send', 'info'); }).catch(() => add('No connection', 'info'));
 function add(text, cls) {
   const d = document.createElement('div');
   d.className = cls; d.textContent = text;
@@ -151,32 +174,38 @@ let chatting = false;
 const live = v => { chatting = v; ['s', 'report'].forEach(i => $(i).disabled = !v); };
 const on = {
   hello: m => { $('old').hidden = !!m.ver; down = false; id = m.id; $('log').textContent = ''; act('find'); },
-  online: m => $('on').textContent = m.n + ' জন অনলাইনে',
-  waiting: () => { hideTy(); clearReply(); live(false); $('log').textContent = ''; add('কাউকে খোঁজা হচ্ছে…', 'info'); },
-  matched: () => { hideTy(); clearReply(); live(true); $('log').textContent = ''; add('একজনকে পাওয়া গেছে। হাই বলুন!', 'info'); },
+  online: m => $('on').textContent = m.n + ' online',
+  waiting: () => { hideTy(); clearReply(); live(false); $('log').textContent = ''; add('Looking for someone…', 'info'); },
+  matched: () => { hideTy(); clearReply(); live(true); $('log').textContent = ''; add('You are connected. Say hi!', 'info'); },
   msg: m => { hideTy(); addMsg(m.text, false, m.mid, m.reply); lastIn = m.mid; if (!document.hidden) act('seen', '', { mid: m.mid }); },
   sent: m => addMsg(m.text, true, m.mid, m.reply),
   typing: () => { if (!dotsEl.parentNode) $('log').append(dotsEl); if (!pick.parentNode && stick) toBottom(); clearTimeout(tyTimer); tyTimer = setTimeout(hideTy, 3000); },
   seen: m => { const st = $('log').querySelector('.st'); if (st && +st.parentElement.dataset.mid <= m.mid) { st.textContent = '✓✓ Seen'; st.classList.add('ok'); } },
   react: m => { const w = $('log').querySelector('.w[data-mid="' + m.mid + '"]'); if (!w) return; if (m.emoji) w.dataset[m.by] = m.emoji; else delete w.dataset[m.by]; showRx(w); },
-  slow: () => add('একটু ধীরে পাঠান', 'info'),
-  left: () => { hideTy(); live(false); add('সে চলে গেছে। Press Next।', 'info'); },
-  ended: () => { hideTy(); live(false); add('চ্যাট শেষ হয়েছে।', 'info'); }
+  slow: () => add('Slow down a little', 'info'),
+  left: () => { hideTy(); live(false); add('Stranger has left. Press Next.', 'info'); },
+  ended: () => { hideTy(); live(false); add('Chat ended.', 'info'); }
 };
 $('age').onchange = e => $('start').disabled = !e.target.checked;
+const DOCS = {
+  terms: ['Terms & Conditions', '<ul><li>This is an unofficial community site for students. It is not run by, or connected to, Noakhali Science and Technology University.</li><li>You must be 18 or older to use it.</li><li>You are responsible for what you write. Follow the rules shown on the home page.</li><li>You are talking to strangers. We cannot check who anyone is, so be careful.</li><li>Reported chats are reviewed.</li><li>The service is free and provided as it is. It may be slow, go offline or change at any time.</li></ul>'],
+  privacy: ['Privacy Policy', '<ul><li>No account, name or email is needed.</li><li>Chats are not saved after they end.</li><li>A random ID is kept in your browser so people you reported are not matched with you again.</li><li>If you report a chat, its last messages and the random IDs are saved so the report can be reviewed.</li><li>We use Google Analytics to count visits. Your messages are never sent to it.</li><li>Do not share personal details. Other people can copy or screenshot what you send.</li></ul>']
+};
+document.querySelectorAll('[data-doc]').forEach(a => a.onclick = e => { e.preventDefault(); const d = DOCS[a.dataset.doc]; $('st').textContent = d[0]; $('sc').innerHTML = d[1]; $('sheet').hidden = false; });
+$('sx').onclick = () => $('sheet').hidden = true;
 $('start').onclick = () => {
   $('home').hidden = true; $('chat').hidden = false; live(false);
-  add('সংযোগ হচ্ছে…', 'info');
+  add('Connecting…', 'info');
   es = new EventSource('/events?cid=' + encodeURIComponent(cid));
   es.onmessage = e => { const m = JSON.parse(e.data); on[m.type]?.(m); };
-  es.onerror = () => { if (down) return; down = true; hideTy(); live(false); add('সার্ভারের সাথে সংযোগ নেই', 'info'); };
+  es.onerror = () => { if (down) return; down = true; hideTy(); live(false); add('Lost connection to the server', 'info'); };
 };
 $('rc').onclick = clearReply;
 $('next').onclick = () => act('find');
-$('report').onclick = () => confirm('রিপোর্ট করবেন?') && act('report');
+$('report').onclick = () => confirm('Report this chat?') && act('report');
 function sendNow() {
   const t = $('t');
-  if (!chatting) { add('এখনো কারো সাথে সংযোগ হয়নি', 'info'); return; }
+  if (!chatting) { add('You are not connected to anyone yet', 'info'); return; }
   if (!t.value.trim()) return;
   act('msg', t.value, { reply: replying });
   clearReply(); t.value = ''; t.focus({ preventScroll: true });
