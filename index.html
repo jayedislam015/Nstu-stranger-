@@ -78,6 +78,8 @@ button:disabled{opacity:.45}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin-top:4px}
 .stats>div{background:var(--card);border:1px solid #2b3158;border-radius:12px;padding:8px 2px}
 .stats b{display:block;font-size:1.15rem;line-height:1.2;color:var(--me)}
+.stats b.up{animation:pop .6s}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.22);color:#fff}100%{transform:scale(1)}}
 .stats span{font-size:.6rem;color:var(--mute);line-height:1.2;display:block}
 .row{display:flex;gap:8px}
 input[type=text]{flex:1;min-width:0;font:inherit;padding:11px 14px;border-radius:12px;border:1px solid #2b3158;background:var(--card);color:var(--text)}
@@ -110,7 +112,7 @@ input[type=text]{flex:1;min-width:0;font:inherit;padding:11px 14px;border-radius
     </div>
   </div>
   <small>Do not share your phone number, address or ID. If you report a chat, its last messages are kept for review.<br>This is not the official site of the university.<br>We use Google Analytics to count visits. Your messages are never sent to it.</small>
-  <small>v20</small>
+  <small>v21</small>
 </section>
 <div id="sheet" hidden><div class="sh"><h3 id="st"></h3><div id="sc"></div><button type="button" class="main" id="sx">Close</button></div></div>
 <section id="chat" hidden>
@@ -186,14 +188,32 @@ $('s').addEventListener('pointerdown', e => e.preventDefault());
 L.addEventListener('pointerdown', e => { if (document.activeElement === $('t')) e.preventDefault(); });
 let chatting = false;
 const nf = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
-function loadStats() {
-  if ($('home').hidden) return;
-  fetch('/stats.json?c=' + encodeURIComponent(cid)).then(r => r.json()).then(d => {
-    $('s_on').textContent = nf.format(d.online); $('s_peak').textContent = nf.format(d.peak); $('s_uniq').textContent = nf.format(d.unique);
-    $('s_chats').textContent = nf.format(d.chats ?? d.chats24); $('s_msgs').textContent = nf.format(d.msgs ?? d.msgs24); $('stats').hidden = false;
-  }).catch(() => {});
+function countTo(el, to) {
+  const from = el._v || 0;
+  if (from === to) { if (el.textContent === '–') el.textContent = nf.format(to); return; }
+  el._v = to;
+  if (el._raf) cancelAnimationFrame(el._raf);
+  el.classList.remove('up'); void el.offsetWidth; if (to > from && from) el.classList.add('up');
+  const t0 = performance.now(), dur = 900;
+  const step = now => {
+    const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = nf.format(Math.round(from + (to - from) * e));
+    if (k < 1) el._raf = requestAnimationFrame(step);
+  };
+  el._raf = requestAnimationFrame(step);
 }
-loadStats(); setInterval(loadStats, 30000);
+let loading = false;
+function loadStats() {
+  if ($('home').hidden || document.hidden || loading) return;
+  loading = true;
+  fetch('/stats.json?c=' + encodeURIComponent(cid)).then(r => r.json()).then(d => {
+    countTo($('s_on'), d.online); countTo($('s_peak'), d.peak); countTo($('s_uniq'), d.unique);
+    countTo($('s_chats'), d.chats ?? d.chats24); countTo($('s_msgs'), d.msgs ?? d.msgs24);
+    $('stats').hidden = false;
+  }).catch(() => {}).finally(() => { loading = false; });
+}
+loadStats(); setInterval(loadStats, 3000);
+document.addEventListener('visibilitychange', loadStats);
 const live = v => { chatting = v; ['s', 'report'].forEach(i => $(i).disabled = !v); };
 const on = {
   hello: m => { $('old').hidden = !!m.ver; down = false; id = m.id; $('log').textContent = ''; act('find'); },
