@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>Nstu Stranger.bd</title>
+<style>
+:root{--bg:#0f1226;--card:#1a1f3d;--me:#ffb547;--text:#f3f1ff;--mute:#a6a8c7}
+*{box-sizing:border-box;margin:0}
+html{background:#0f1226}
+body{background:none;color:var(--text);font:16px/1.5 system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column;max-width:640px;margin:auto}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("https://raw.githubusercontent.com/jayedislam015/Nstu-stranger-/main/nstu-bg-mobile.jpg") center/100% 100% no-repeat}
+@media (min-width:768px){body::before{background-image:url("https://raw.githubusercontent.com/jayedislam015/Nstu-stranger-/main/nstu-bg-desktop.jpg");background-size:cover}}
+header{display:flex;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #2b3158}
+header b span{color:var(--me)}
+small,.mute{color:var(--mute)}
+section{flex:1;min-height:0;display:flex;flex-direction:column;padding:16px;gap:12px}
+[hidden]{display:none!important}
+#home{justify-content:center;text-align:center;overflow:auto}
+h1{font-size:2rem;line-height:1.3}
+button{font:inherit;border:0;border-radius:12px;padding:11px 16px;background:var(--card);color:var(--text);cursor:pointer}
+button.main{background:var(--me);color:#1b1300;font-weight:700}
+button:disabled{opacity:.45}
+#log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.m{max-width:80%;padding:8px 13px;border-radius:16px;background:var(--card);align-self:flex-start;overflow-wrap:anywhere}
+.m.me{align-self:flex-end;background:var(--me);color:#1b1300}
+.info{align-self:center;color:var(--mute);font-size:.85rem;text-align:center}
+.row{display:flex;gap:8px}
+input[type=text]{flex:1;min-width:0;font:inherit;padding:11px 14px;border-radius:12px;border:1px solid #2b3158;background:var(--card);color:var(--text)}
+</style>
+</head>
+<body>
+<header><b>Nstu <span>Stranger.bd</span></b><small id="on"></small></header>
+<section id="home">
+  <h1>অচেনা কারো সাথে<br>একটু গল্প</h1>
+  <p class="mute">সাইন-আপ নেই। নাম জানাতে হবে না।</p>
+  <label><input type="checkbox" id="age"> আমার বয়স ১৮+, আমি ভদ্রভাবে কথা বলব</label>
+  <button class="main" id="start" disabled>চ্যাট শুরু করুন</button>
+  <small>নিজের ফোন নম্বর, ঠিকানা বা আইডি শেয়ার করবেন না। রিপোর্ট করলে শেষ কিছু মেসেজ পর্যালোচনার জন্য রাখা হয়।<br>এটি বিশ্ববিদ্যালয়ের অফিসিয়াল সাইট নয়।</small>
+</section>
+<section id="chat" hidden>
+  <div class="row"><button id="next">পরের জন</button><button id="block">ব্লক</button><button id="report">রিপোর্ট</button></div>
+  <div id="log" aria-live="polite"></div>
+  <form class="row" id="f"><input type="text" id="t" maxlength="500" placeholder="মেসেজ লিখুন" autocomplete="off"><button class="main" id="s">পাঠান</button></form>
+</section>
+<script>
+const $ = i => document.getElementById(i);
+let id, es, cid;
+try { cid = localStorage.cid ||= crypto.randomUUID(); } catch { cid = String(Math.random()).slice(2); }
+const act = (type, text) => fetch('/action', { method: 'POST', body: JSON.stringify({ id, type, text }) })
+  .then(r => { if (!r.ok) add('পাঠানো যায়নি', 'info'); }).catch(() => add('সংযোগ নেই', 'info'));
+function add(text, cls) {
+  const d = document.createElement('div');
+  d.className = cls; d.textContent = text;
+  $('log').append(d); d.scrollIntoView();
+}
+const live = v => ['t', 's', 'block', 'report'].forEach(i => $(i).disabled = !v);
+const on = {
+  hello: m => { id = m.id; $('log').textContent = ''; act('find'); },
+  online: m => $('on').textContent = m.n + ' জন অনলাইনে',
+  waiting: () => { live(false); $('log').textContent = ''; add('কাউকে খোঁজা হচ্ছে…', 'info'); },
+  matched: () => { live(true); $('log').textContent = ''; add('একজনকে পাওয়া গেছে। হাই বলুন!', 'info'); },
+  msg: m => add(m.text, 'm'),
+  sent: m => add(m.text, 'm me'),
+  slow: () => add('একটু ধীরে পাঠান', 'info'),
+  left: () => { live(false); add('সে চলে গেছে। "পরের জন" চাপুন।', 'info'); },
+  ended: () => { live(false); add('চ্যাট শেষ হয়েছে।', 'info'); }
+};
+$('age').onchange = e => $('start').disabled = !e.target.checked;
+$('start').onclick = () => {
+  $('home').hidden = true; $('chat').hidden = false; live(false);
+  add('সংযোগ হচ্ছে…', 'info');
+  es = new EventSource('/events?cid=' + encodeURIComponent(cid));
+  es.onmessage = e => { const m = JSON.parse(e.data); on[m.type]?.(m); };
+  es.onerror = () => { live(false); add('সার্ভারের সাথে সংযোগ নেই', 'info'); };
+};
+$('next').onclick = () => act('find');
+$('block').onclick = () => act('block');
+$('report').onclick = () => confirm('রিপোর্ট করবেন?') && act('report');
+$('f').onsubmit = e => { e.preventDefault(); if ($('t').value.trim()) { act('msg', $('t').value); $('t').value = ''; } };
+</script>
+</body>
+</html>
