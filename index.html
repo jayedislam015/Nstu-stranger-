@@ -58,6 +58,8 @@ button:disabled{opacity:.45}
 @keyframes bn{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
 #pick{display:flex;gap:2px;background:var(--card);border:1px solid #2b3158;border-radius:20px;padding:2px 6px;align-self:center}
 #pick button{padding:4px 6px;background:none;font-size:1.25rem}
+.tag{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 8px;font-size:.92rem;font-weight:600}
+.tag span{white-space:nowrap}.tag i{font-style:normal;color:var(--mute);opacity:.6}
 .row{display:flex;gap:8px}
 input[type=text]{flex:1;min-width:0;font:inherit;padding:11px 14px;border-radius:12px;border:1px solid #2b3158;background:var(--card);color:var(--text)}
 </style>
@@ -68,11 +70,11 @@ input[type=text]{flex:1;min-width:0;font:inherit;padding:11px 14px;border-radius
   <img class="hero" src="https://raw.githubusercontent.com/jayedislam015/Nstu-stranger-/main/nstu-home.jpg" alt="NSTU campus">
   <h1>অচেনা কারো সাথে<br>একটু গল্প</h1>
   <p class="mute">সাইন-আপ নেই। নাম জানাতে হবে না।</p>
-  <p class="mute">Nstu Stranger: NSTU শিক্ষার্থীদের জন্য বেনামী চ্যাট (অনানুষ্ঠানিক)</p>
+  <p class="tag"><span>No identity</span><i>||</i><span>No sign-up</span><i>||</i><span>No chat history</span></p>
   <label><input type="checkbox" id="age"> আমার বয়স ১৮+, আমি ভদ্রভাবে কথা বলব</label>
   <button class="main" id="start" disabled>চ্যাট শুরু করুন</button>
   <small>নিজের ফোন নম্বর, ঠিকানা বা আইডি শেয়ার করবেন না। রিপোর্ট করলে শেষ কিছু মেসেজ পর্যালোচনার জন্য রাখা হয়।<br>এটি বিশ্ববিদ্যালয়ের অফিসিয়াল সাইট নয়।<br>ভিজিটর গণনার জন্য Google Analytics ব্যবহার হয়। আপনার মেসেজের লেখা এতে যায় না।</small>
-  <small>v13</small>
+  <small>v14</small>
 </section>
 <section id="chat" hidden>
   <div id="old" class="info" hidden>⚠ Server purono, Seen/Typing/React kaj korbe na. Notun server.js upload korun.</div>
