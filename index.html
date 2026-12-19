@@ -78,6 +78,7 @@ button:disabled{opacity:.45}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin-top:4px}
 .stats>div{background:var(--card);border:1px solid #2b3158;border-radius:12px;padding:8px 2px}
 .stats b{display:block;font-size:1.15rem;line-height:1.2;color:var(--me)}
+.since{font-size:.7rem;color:var(--mute);margin-top:6px}
 .stats b.up{animation:pop .6s}
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.22);color:#fff}100%{transform:scale(1)}}
 .stats span{font-size:.6rem;color:var(--mute);line-height:1.2;display:block}
@@ -110,9 +111,10 @@ input[type=text]{flex:1;min-width:0;font:inherit;padding:11px 14px;border-radius
       <div><b id="s_chats">–</b><span>Total chats</span></div>
       <div><b id="s_msgs">–</b><span>Total messages</span></div>
     </div>
+    <p class="since" id="s_since"></p>
   </div>
   <small>Do not share your phone number, address or ID. If you report a chat, its last messages are kept for review.<br>This is not the official site of the university.<br>We use Google Analytics to count visits. Your messages are never sent to it.</small>
-  <small>v21</small>
+  <small id="ver">v24</small>
 </section>
 <div id="sheet" hidden><div class="sh"><h3 id="st"></h3><div id="sc"></div><button type="button" class="main" id="sx">Close</button></div></div>
 <section id="chat" hidden>
@@ -207,8 +209,11 @@ function loadStats() {
   if ($('home').hidden || document.hidden || loading) return;
   loading = true;
   fetch('/stats.json?c=' + encodeURIComponent(cid)).then(r => r.json()).then(d => {
+    if (d.store) $('ver').textContent = 'v24 · counts ' + (d.store === 'ok' ? 'saved ✓' : d.store === 'off' ? 'NOT saved (Redis off)' : d.store === 'connecting' ? 'connecting…' : 'NOT saved (' + String(d.store).slice(0, 50) + ')');
+    if (d.pending) return;
     countTo($('s_on'), d.online); countTo($('s_peak'), d.peak); countTo($('s_uniq'), d.unique);
     countTo($('s_chats'), d.chats ?? d.chats24); countTo($('s_msgs'), d.msgs ?? d.msgs24);
+    if (d.since) { const t = new Date(d.since); if (!isNaN(t)) $('s_since').textContent = 'Since ' + t.toLocaleString('en-GB', { timeZone: 'Asia/Dhaka', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true }).replace(',', '').replace(/\b(am|pm)\b/i, m => m.toUpperCase()) + ' (BDT)'; }
     $('stats').hidden = false;
   }).catch(() => {}).finally(() => { loading = false; });
 }
